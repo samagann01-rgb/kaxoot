@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0F0D" />
+  <title>Ош Жаңы Базары — 3 блока (27 рядов), адрес, карта автобусов и маршруток</title>
+  <meta name="description" content="Официальный путеводитель по новому центральному рынку города Ош: адрес (ул. Б. Осмонова, 10/21), 3 блока А, Б, В (по 27 рядов), все автобусы и маршрутки на карте Оша." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Top Kyrgyz Geometric Ribbon -->
+  <div class="ornament-ribbon" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Ош Жаңы Базары">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect x="2" y="2" width="36" height="36" rx="10" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2"/>
+            <path d="M10 28V17C10 12.5 14.5 9 20 9C25.5 9 30 12.5 30 17V28" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M14 28V20C14 17 16.7 15 20 15C23.3 15 26 17 26 20V28" stroke="#E05B3E" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M8 28H32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="20" cy="22" r="2.2" fill="#E5A93B"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong class="brand-title">Ош Жаңы Базары</strong>
+          <small data-i18n="brandSub">Официальный гид и навигатор</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#top" data-i18n="navHome">Главная</a>
+        <a href="#address" data-i18n="navAddress">Адрес и инфо</a>
+        <a href="#map-section" data-i18n="navMap">Блоки А, Б, В</a>
+        <a href="#transport" data-i18n="navTransport">Маршруты на карте</a>
+        <a href="#guide" data-i18n="navGuide">Памятка</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Выбор языка">
+          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="ky">KY</button>
+        </div>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <nav class="mobile-nav" id="mobileNav" hidden aria-label="Мобильная навигация">
+      <a href="#top" data-i18n="navHome">Главная</a>
+      <a href="#address" data-i18n="navAddress">Адрес и инфо</a>
+      <a href="#map-section" data-i18n="navMap">Блоки А, Б, В</a>
+      <a href="#transport" data-i18n="navTransport">Маршруты на карте</a>
+      <a href="#guide" data-i18n="navGuide">Памятка</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION WITH REALISTIC DUSK ARCHITECTURAL BACKDROP -->
+    <section class="hero">
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pill-badge">
+            <span class="live-dot"></span>
+            <span data-i18n="heroBadge">г. Ош • Муниципальный центральный рынок</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span data-i18n="heroTitle">Ош Жаңы Базары</span>
+            <span class="hero-subtitle-line" data-i18n="heroTitleAccent">3 блока по 27 рядов и все маршруты на карте</span>
+          </h1>
+
+          <p class="hero-desc" data-i18n="heroDesc">
+            Актуальный гид по новому центральному рынку города Ош: точный адрес, схема блоков А, Б и В (по 27 рядов в каждом), все сервисные точки, а также интерактивная карта маршрутов всех автобусов и маршруток.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#map-section" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
+              <span data-i18n="btnExploreMap">Схема блоков А, Б, В</span>
+            </a>
+            <a href="#transport" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+              <span data-i18n="btnFindTransport">Маршруты на карте</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bento Quick Summary Card -->
+        <aside class="hero-bento">
+          <div class="bento-card bento-address">
+            <div class="bento-head">
+              <span class="bento-kicker" data-i18n="quickAddressLabel">Точный адрес</span>
+              <span class="bento-pin-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-7-6.5-7-12a7 7 0 1 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+            </div>
+            <p class="bento-address-main" data-i18n="quickAddressValue">г. Ош, ул. Бекмамата Осмонова, 10/21</p>
+            <p class="bento-address-sub" data-i18n="quickLandmark">Ориентир: «Жаңы Тешик-Таш», ул. Жибек-Жолу, кольцо Ак-Тилек</p>
+            <div class="bento-actions">
+              <button type="button" class="chip-action" id="copyAddressBtn">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span data-i18n="copyAddress">Скопировать адрес</span>
+              </button>
+              <a class="chip-action chip-link" href="https://2gis.kg/osh/search/%D0%91%D0%B5%D0%BA%D0%BC%D0%B0%D0%BC%D0%B0%D1%82%D0%B0%20%D0%9E%D1%81%D0%BC%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0%2010%2F21" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="open2gis">Открыть в 2ГИС</span> ↗
+              </a>
+              <a class="chip-action chip-link" href="https://maps.google.com/?q=%D0%9E%D1%88+%D1%83%D0%BB.+%D0%91%D0%B5%D0%BA%D0%BC%D0%B0%D0%BC%D0%B0%D1%82%D0%B0+%D0%9E%D1%81%D0%BC%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0+10%2F21" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="openGoogleMaps">Google Карты</span> ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="bento-stats-row">
+            <div class="bento-card bento-mini">
+              <span class="bento-kicker" data-i18n="hoursLabel">Режим работы</span>
+              <strong class="bento-stat" data-i18n="hoursValue">07:00 – 19:00</strong>
+              <span class="bento-mini-sub" data-i18n="hoursSub">Оптовые ряды с 05:30 • Ежедневно</span>
+            </div>
+            <div class="bento-card bento-mini bento-accent">
+              <span class="bento-kicker" data-i18n="routesStatLabel">Транспортных линий</span>
+              <strong class="bento-stat" data-i18n="routesStatValue">16 маршрутов</strong>
+              <span class="bento-mini-sub" data-i18n="routesStatSub">6 автобусов и 10 маршруток</span>
+            </div>
+            <div class="bento-card bento-mini bento-wide">
+              <span class="bento-kicker" data-i18n="blocksStatLabel">Структура базара</span>
+              <strong class="bento-stat" data-i18n="blocksStatValue">3 блока × 27 рядов</strong>
+              <span class="bento-mini-sub" data-i18n="blocksStatSub">Блок А, Блок Б, Блок В + 7 сервисов</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 1: ADDRESS & ESSENTIAL INFO -->
+    <section class="section" id="address">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="addrEyebrow">01 / Адрес и ориентиры</span>
+          <h2 class="section-title" data-i18n="addrHeading">Как найти рынок и что нужно знать перед поездкой</h2>
+          <p class="section-sub" data-i18n="addrSub">
+            Новый муниципальный центральный рынок расположен вдоль улицы Бекмамата Осмонова (район «Жаңы Тешик-Таш») с удобным подъездом со стороны кольца «Ак-Тилек» и проспекта Жибек-Жолу.
+          </p>
+        </div>
+
+        <div class="essentials-grid" id="essentialsGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE MAP OF THE 3 BLOCKS (А, Б, В — 27 ROWS EACH) + 7 SERVICE POINTS -->
+    <section class="section section-tinted" id="map-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="mapEyebrow">02 / Схема территории</span>
+          <h2 class="section-title" data-i18n="mapHeading">3 основных блока (А, Б, В — по 27 рядов) и все точки</h2>
+          <p class="section-sub" data-i18n="mapSub">
+            На рынке работают ровно 3 крупных блока: А, Б и В, в каждом из которых расположено по 27 торговых рядов. Нажмите на блок или сервис на схеме, чтобы посмотреть ряды 1–27 и ассортимент.
+          </p>
+        </div>
+
+        <!-- Mobile & Desktop Quick Block Selector Strip -->
+        <div class="quick-block-strip" id="quickBlockStrip" aria-label="Быстрый выбор блока"></div>
+
+        <!-- Interactive Map + Live Inspector Split -->
+        <div class="map-workbench">
+          <div class="map-canvas-card">
+            <div class="map-toolbar">
+              <span class="map-compass" data-i18n="mapCompass">N ↑ • Блоки А, Б, В (по 27 рядов)</span>
+              <div class="map-legend">
+                <span class="legend-item"><i class="dot dot-stop"></i><span data-i18n="legendMainStop">Остановка «Жаңы Базар»</span></span>
+                <span class="legend-item"><i class="dot dot-gate"></i><span data-i18n="legendGates">Входы и ворота</span></span>
+                <span class="legend-item"><i class="dot dot-service"></i><span data-i18n="legendServices">Важные сервисы</span></span>
+              </div>
+            </div>
+
+            <div class="svg-wrapper">
+              <svg id="bazaarSvgMap" viewBox="0 0 740 535" role="img" aria-label="Схема 3 блоков А, Б, В Ош Жаңы Базары">
+                <defs>
+                  <filter id="pavilionShadow" x="-10%" y="-10%" width="125%" height="130%">
+                    <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.45"/>
+                  </filter>
+                  <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#18231F"/>
+                    <stop offset="100%" stop-color="#111916"/>
+                  </linearGradient>
+                  <linearGradient id="asphaltGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#22272A"/>
+                    <stop offset="100%" stop-color="#15191B"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- North Wholesale Service Road -->
+                <rect x="20" y="6" width="700" height="22" rx="6" fill="#1E2724" stroke="#2D3B36" stroke-width="1"/>
+                <text id="svgNorthRoad" x="370" y="20" text-anchor="middle" class="svg-road-label">Северный подъезд • Оптовая разгрузка (P2)</text>
+
+                <!-- Main Market Ground Courtyard -->
+                <rect x="20" y="34" width="700" height="414" rx="18" fill="url(#groundGrad)" stroke="#2F3F39" stroke-width="2" />
+
+                <!-- Realistic Stone Promenades between Blocks А, Б, В -->
+                <path d="M258 48 V438 M482 48 V438 M42 128 H698 M42 394 H698" stroke="#26342F" stroke-width="11" stroke-linecap="round"/>
+                <path d="M258 48 V438 M482 48 V438" stroke="#344640" stroke-width="1" stroke-dasharray="6 8" opacity="0.6"/>
+
+                <!-- Perimeter Landscaping / Trees -->
+                <g fill="#1D5E46" opacity="0.75">
+                  <circle cx="42" cy="70" r="8"/><circle cx="42" cy="112" r="7"/><circle cx="42" cy="365" r="8"/><circle cx="42" cy="408" r="7"/>
+                  <circle cx="698" cy="70" r="8"/><circle cx="698" cy="112" r="7"/><circle cx="698" cy="365" r="8"/><circle cx="698" cy="408" r="7"/>
+                </g>
+
+                <!-- South Main Arterial Road: Bekmamata Osmonova St. -->
+                <rect x="10" y="464" width="720" height="62" rx="10" fill="url(#asphaltGrad)" stroke="#333C40" stroke-width="1.5" />
+                <line x1="22" y1="495" x2="718" y2="495" stroke="#E5A93B" stroke-width="1.5" stroke-dasharray="14 12" opacity="0.45"/>
+
+                <!-- Crosswalk stripes at Main Entrance -->
+                <g fill="#E5E0D5" opacity="0.35">
+                  <rect x="348" y="466" width="6" height="14" rx="1"/>
+                  <rect x="358" y="466" width="6" height="14" rx="1"/>
+                  <rect x="368" y="466" width="6" height="14" rx="1"/>
+                  <rect x="378" y="466" width="6" height="14" rx="1"/>
+                  <rect x="388" y="466" width="6" height="14" rx="1"/>
+                </g>
+
+                <text id="svgRoadLeft" x="28" y="485" class="svg-street-name">← Кольцо «Ак-Тилек»</text>
+                <text id="svgRoadCenter" x="370" y="517" text-anchor="middle" class="svg-street-main">ул. Бекмамата Осмонова, 10/21</text>
+                <text id="svgRoadRight" x="712" y="485" text-anchor="end" class="svg-street-name">ул. Г. Айтиева / Центр →</text>
+
+                <!-- Gates -->
+                <g class="svg-gate">
+                  <rect x="300" y="30" width="140" height="17" rx="5" fill="#C84B31" stroke="#F4A28E" stroke-width="1"/>
+                  <text id="svgNorthGate" x="370" y="41.5" text-anchor="middle" class="svg-gate-text">СЕВЕРНЫЕ ВОРОТА</text>
+                </g>
+                <g class="svg-gate">
+                  <rect x="285" y="437" width="170" height="18" rx="6" fill="#137A5E" stroke="#6CE0BE" stroke-width="1"/>
+                  <text id="svgSouthGate" x="370" y="449" text-anchor="middle" class="svg-gate-text">ГЛАВНЫЙ ВХОД (ЮГ)</text>
+                </g>
+                <g class="svg-gate">
+                  <rect x="11" y="212" width="18" height="74" rx="5" fill="#137A5E"/>
+                  <text id="svgWestGate" x="20" y="249" text-anchor="middle" transform="rotate(-90 20 249)" class="svg-gate-text">ЗАПАД</text>
+                </g>
+                <g class="svg-gate">
+                  <rect x="711" y="212" width="18" height="74" rx="5" fill="#137A5E"/>
+                  <text id="svgEastGate" x="720" y="249" text-anchor="middle" transform="rotate(90 720 249)" class="svg-gate-text">ВОСТОК</text>
+                </g>
+
+                <!-- EXACTLY 3 MAIN BLOCKS: БЛОК А, БЛОК Б, БЛОК В (27 ROWS EACH) -->
+                <g class="map-zone active" data-id="block-a" tabindex="0" filter="url(#pavilionShadow)">
+                  <rect x="58" y="138" width="188" height="246" rx="14" fill="#122B24" stroke="#2BB68E" stroke-width="2.5"/>
+                  <!-- Visual representation of rows 1..27 -->
+                  <g stroke="#2BB68E" stroke-opacity="0.22" stroke-width="1.2">
+                    <line x1="74" y1="226" x2="230" y2="226"/>
+                    <line x1="74" y1="238" x2="230" y2="238"/>
+                    <line x1="74" y1="250" x2="230" y2="250"/>
+                    <line x1="74" y1="262" x2="230" y2="262"/>
+                    <line x1="74" y1="274" x2="230" y2="274"/>
+                    <line x1="74" y1="286" x2="230" y2="286"/>
+                    <line x1="74" y1="298" x2="230" y2="298"/>
+                    <line x1="74" y1="310" x2="230" y2="310"/>
+                    <line x1="74" y1="322" x2="230" y2="322"/>
+                    <line x1="74" y1="334" x2="230" y2="334"/>
+                    <line x1="74" y1="346" x2="230" y2="346"/>
+                    <line x1="74" y1="358" x2="230" y2="358"/>
+                  </g>
+                  <rect x="92" y="148" width="120" height="22" rx="11" fill="#1B8A6B"/>
+                  <text id="svgBlockARows" x="152" y="163" text-anchor="middle" class="zone-rows-badge">Ряды 1–27</text>
+                  <text id="svgBlockATitle" x="152" y="192" text-anchor="middle" class="zone-code" fill="#5CE0B8">БЛОК А</text>
+                  <text id="svgBlockASub" x="152" y="211" text-anchor="middle" class="zone-sub">Овощи и Фрукты</text>
+                  <text id="svgBlockAMini" x="152" y="375" text-anchor="middle" class="zone-mini">Опт • Сухофрукты • Специи</text>
+                </g>
+
+                <g class="map-zone" data-id="block-b" tabindex="0" filter="url(#pavilionShadow)">
+                  <rect x="276" y="138" width="188" height="246" rx="14" fill="#2D1918" stroke="#DE624E" stroke-width="2.2"/>
+                  <!-- Visual representation of rows 1..27 -->
+                  <g stroke="#DE624E" stroke-opacity="0.22" stroke-width="1.2">
+                    <line x1="292" y1="226" x2="448" y2="226"/>
+                    <line x1="292" y1="238" x2="448" y2="238"/>
+                    <line x1="292" y1="250" x2="448" y2="250"/>
+                    <line x1="292" y1="262" x2="448" y2="262"/>
+                    <line x1="292" y1="274" x2="448" y2="274"/>
+                    <line x1="292" y1="286" x2="448" y2="286"/>
+                    <line x1="292" y1="298" x2="448" y2="298"/>
+                    <line x1="292" y1="310" x2="448" y2="310"/>
+                    <line x1="292" y1="322" x2="448" y2="322"/>
+                    <line x1="292" y1="334" x2="448" y2="334"/>
+                    <line x1="292" y1="346" x2="448" y2="346"/>
+                    <line x1="292" y1="358" x2="448" y2="358"/>
+                  </g>
+                  <rect x="310" y="148" width="120" height="22" rx="11" fill="#C84B31"/>
+                  <text id="svgBlockBRows" x="370" y="163" text-anchor="middle" class="zone-rows-badge">Ряды 1–27</text>
+                  <text id="svgBlockBTitle" x="370" y="192" text-anchor="middle" class="zone-code" fill="#FF8C78">БЛОК Б</text>
+                  <text id="svgBlockBSub" x="370" y="211" text-anchor="middle" class="zone-sub">Мясо, Мука и Еда</text>
+                  <text id="svgBlockBMini" x="370" y="375" text-anchor="middle" class="zone-mini">Молочка • Рис • Чайхана</text>
+                </g>
+
+                <g class="map-zone" data-id="block-в" tabindex="0" filter="url(#pavilionShadow)">
+                  <rect x="494" y="138" width="188" height="246" rx="14" fill="#152536" stroke="#4D94D4" stroke-width="2.2"/>
+                  <!-- Visual representation of rows 1..27 -->
+                  <g stroke="#4D94D4" stroke-opacity="0.22" stroke-width="1.2">
+                    <line x1="510" y1="226" x2="666" y2="226"/>
+                    <line x1="510" y1="238" x2="666" y2="238"/>
+                    <line x1="510" y1="250" x2="666" y2="250"/>
+                    <line x1="510" y1="262" x2="666" y2="262"/>
+                    <line x1="510" y1="274" x2="666" y2="274"/>
+                    <line x1="510" y1="286" x2="666" y2="286"/>
+                    <line x1="510" y1="298" x2="666" y2="298"/>
+                    <line x1="510" y1="310" x2="666" y2="310"/>
+                    <line x1="510" y1="322" x2="666" y2="322"/>
+                    <line x1="510" y1="334" x2="666" y2="334"/>
+                    <line x1="510" y1="346" x2="666" y2="346"/>
+                    <line x1="510" y1="358" x2="666" y2="358"/>
+                  </g>
+                  <rect x="528" y="148" width="120" height="22" rx="11" fill="#2B6CB0"/>
+                  <text id="svgBlockVRows" x="588" y="163" text-anchor="middle" class="zone-rows-badge">Ряды 1–27</text>
+                  <text id="svgBlockVTitle" x="588" y="192" text-anchor="middle" class="zone-code" fill="#77B9F5">БЛОК В</text>
+                  <text id="svgBlockVSub" x="588" y="211" text-anchor="middle" class="zone-sub">Одежда, Ткани, Дом</text>
+                  <text id="svgBlockVMini" x="588" y="375" text-anchor="middle" class="zone-mini">Ковры • Посуда • Техника</text>
+                </g>
+
+                <!-- Service Markers (North Courtyard) -->
+                <g class="map-pin" data-id="point-parking-p2" tabindex="0">
+                  <rect x="115" y="56" width="190" height="52" rx="12" fill="#1F292E" stroke="#6E7C85" stroke-width="1.8" stroke-dasharray="4 3"/>
+                  <text x="210" y="79" text-anchor="middle" class="pin-badge-text" fill="#E5E7EB">P2</text>
+                  <text id="svgPinP2" x="210" y="96" text-anchor="middle" class="pin-label-small">Грузовая парковка (350+)</text>
+                </g>
+
+                <g class="map-pin" data-id="point-mosque" tabindex="0">
+                  <circle cx="515" cy="82" r="21" fill="#0C7D59" stroke="#A7F3D0" stroke-width="2"/>
+                  <text x="515" y="87" text-anchor="middle" class="pin-circle-text">🕌</text>
+                  <text id="svgPinMosque" x="515" y="117" text-anchor="middle" class="pin-label-small">Мечеть / Намазкана</text>
+                </g>
+
+                <!-- Service Markers (South Courtyard) -->
+                <g class="map-pin" data-id="point-parking-p1" tabindex="0">
+                  <rect x="65" y="408" width="128" height="32" rx="8" fill="#1F292E" stroke="#6E7C85" stroke-width="1.8"/>
+                  <text id="svgPinP1" x="129" y="428" text-anchor="middle" class="pin-badge-text" fill="#F3F4F6">P1 Парковка</text>
+                </g>
+
+                <g class="map-pin" data-id="point-med" tabindex="0">
+                  <circle cx="238" cy="418" r="15" fill="#DC2626" stroke="#FECACA" stroke-width="2"/>
+                  <text x="238" y="423" text-anchor="middle" class="pin-circle-text" fill="#fff">+</text>
+                  <text id="svgPinMed" x="238" y="443" text-anchor="middle" class="pin-label-small">Мед/Милиция</text>
+                </g>
+
+                <g class="map-pin" data-id="point-admin" tabindex="0">
+                  <circle cx="496" cy="418" r="15" fill="#475569" stroke="#CBD5E1" stroke-width="2"/>
+                  <text x="496" y="423" text-anchor="middle" class="pin-circle-text" fill="#fff">i</text>
+                  <text id="svgPinAdmin" x="496" y="443" text-anchor="middle" class="pin-label-small">Админ/Банк</text>
+                </g>
+
+                <g class="map-pin" data-id="point-wc" tabindex="0">
+                  <circle cx="635" cy="418" r="15" fill="#0284C7" stroke="#BAE6FD" stroke-width="2"/>
+                  <text x="635" y="422" text-anchor="middle" class="pin-circle-text" fill="#fff" style="font-size:10px;font-weight:700;">WC</text>
+                  <text id="svgPinWc" x="635" y="443" text-anchor="middle" class="pin-label-small">Санузлы</text>
+                </g>
+
+                <!-- Bus Stop Beacon on Osmonova St. -->
+                <g class="map-pin map-pin-bus" data-id="point-bus-stop" tabindex="0">
+                  <rect x="225" y="468" width="290" height="26" rx="13" fill="#E5A93B" stroke="#FFF4D6" stroke-width="2"/>
+                  <text id="svgPinBus" x="370" y="485" text-anchor="middle" class="pin-bus-text">🚌 Остановка «Жаңы Базар» (16 линий)</text>
+                </g>
+              </svg>
+            </div>
+            <p class="mobile-map-hint" data-i18n="mapScrollHint">← Листайте схему влево-вправо →</p>
+          </div>
+
+          <!-- Right Inspector Panel (Shows 27 rows breakdown!) -->
+          <aside class="map-inspector" id="mapInspector" aria-live="polite">
+            <!-- Dynamically populated by app.js -->
+          </aside>
+        </div>
+
+        <!-- Filter & Directory of the 3 Blocks + 7 Points -->
+        <div class="points-controls">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="pointsSearch" placeholder="Поиск по товару, блоку или точке (напр. мясо, овощи, одежда, ряд, мечеть)..." />
+          </div>
+          <div class="filter-chips" id="pointsFilterChips">
+            <button type="button" class="filter-chip active" data-cat="all" data-i18n="filterAllPoints">Все объекты (10)</button>
+            <button type="button" class="filter-chip" data-cat="blocks" data-i18n="filterTradeBlocks">Блоки А, Б, В (3)</button>
+            <button type="button" class="filter-chip" data-cat="service" data-i18n="filterServices">Точки и сервисы (7)</button>
+          </div>
+        </div>
+
+        <div class="points-grid" id="pointsGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TRANSPORT — INTERACTIVE OSH CITY ROUTE MAP + ALL 16 BUSES & MARSHRUTKAS -->
+    <section class="section" id="transport">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="trEyebrow">03 / Транспорт и карта маршрутов</span>
+          <h2 class="section-title" data-i18n="trHeading">Все автобусы и маршрутки, их дороги и конечные на карте Оша</h2>
+          <p class="section-sub" data-i18n="trSub">
+            Нажмите на любой маршрут, чтобы увидеть его путь прямо на карте города Ош, все промежуточные улицы и вторую конечную остановку (другой конец маршрута от базара).
+          </p>
+        </div>
+
+        <!-- INTERACTIVE OSH CITY ROUTE MAP PANEL -->
+        <div class="osh-route-map-card" id="oshRouteMapWrap">
+          <div class="osh-map-topbar">
+            <div class="osh-map-title-group">
+              <strong data-i18n="trMapTitle">Интерактивная карта маршрута в г. Ош</strong>
+              <span id="activeMapRouteSummary" class="osh-map-subtitle" data-i18n="trMapHint">Выберите маршрут ниже или нажмите «Показать на карте» в любой карточке</span>
+            </div>
+            <button type="button" class="map-theme-toggle" id="mapThemeToggle" data-i18n="trMapLightBtn">Светлая карта</button>
+          </div>
+
+          <!-- Quick Route Number Pills directly above the map -->
+          <div class="map-route-pills" id="mapRoutePills" aria-label="Выбор маршрута на карте"></div>
+
+          <!-- Real Interactive Leaflet Map -->
+          <div id="oshRouteMap" class="osh-leaflet-map" aria-label="Карта маршрутов общественного транспорта г. Ош"></div>
+
+          <!-- Selected Route Waypoint Strip below map -->
+          <div class="map-waypoint-strip" id="mapWaypointStrip"></div>
+        </div>
+
+        <!-- Transport Filter Bar -->
+        <div class="transport-controls">
+          <div class="transport-top-row">
+            <div class="type-tabs" id="transportTypeTabs">
+              <button type="button" class="type-tab active" data-type="all" data-i18n="trTabAll">Все линии (16)</button>
+              <button type="button" class="type-tab" data-type="bus" data-i18n="trTabBus">Муниципальные автобусы (6)</button>
+              <button type="button" class="type-tab" data-type="marshrutka" data-i18n="trTabMarshrutka">Маршрутные такси (10)</button>
+            </div>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="transportSearch" placeholder="Поиск по номеру, улице или району (напр. 109, Навои, Достук, Орке)..." />
+            </div>
+          </div>
+
+          <div class="district-filter-row">
+            <span class="district-label" data-i18n="trDistrictLabel">Откуда едете / Ориентир:</span>
+            <div class="district-chips" id="districtChips">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Routes Grid -->
+        <div class="routes-grid" id="routesGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <!-- Official Note -->
+        <div class="info-callout">
+          <div class="callout-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </div>
+          <div>
+            <strong data-i18n="trNoteTitle">Важная заметка по транспорту г. Ош</strong>
+            <p data-i18n="trNoteText">
+              Линии на карте показывают ориентировочное прохождение маршрутов через ключевые улицы и узлы г. Ош. Во время дорожных работ схемы могут временно корректироваться — живую геолокацию автобусов удобно проверять в 2ГИС или Bustime.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: VISITOR GUIDE & FAQ -->
+    <section class="section section-tinted" id="guide">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="guideEyebrow">04 / Памятка покупателя</span>
+          <h2 class="section-title" data-i18n="guideHeading">Полезные советы для комфортных покупок</h2>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="ornament-ribbon" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-text">
+          <strong class="brand-title">Ош Жаңы Базары</strong>
+          <small data-i18n="brandSub">Официальный гид и навигатор</small>
+        </div>
+        <p data-i18n="footerDesc">
+          Информационный путеводитель по новому центральному рынку города Ош: точный адрес, схема 3 блоков (А, Б, В по 27 рядов), сервисные точки и маршруты общественного транспорта на карте.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footerColNav">Навигация</h4>
+        <ul>
+          <li><a href="#address" data-i18n="navAddress">Адрес и инфо</a></li>
+          <li><a href="#map-section" data-i18n="navMap">Блоки А, Б, В</a></li>
+          <li><a href="#transport" data-i18n="navTransport">Маршруты на карте</a></li>
+          <li><a href="#guide" data-i18n="navGuide">Памятка</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footerColContacts">Локация</h4>
+        <p class="footer-addr" data-i18n="quickAddressValue">г. Ош, ул. Бекмамата Осмонова, 10/21</p>
+        <p class="footer-hours">07:00 – 19:00</p>
+        <p class="footer-hint" data-i18n="footerLiveHint">Живое отслеживание автобусов: 2ГИС Ош / Bustime</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY MOBILE BOTTOM NAVIGATION BAR -->
+  <nav class="mobile-bottom-bar" aria-label="Быстрая мобильная навигация">
+    <a href="#address" class="m-bar-item">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-7-6.5-7-12a7 7 0 1 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <span data-i18n="navAddress">Адрес</span>
+    </a>
+    <a href="#map-section" class="m-bar-item">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
+      <span data-i18n="navMap">Блоки А,Б,В</span>
+    </a>
+    <a href="#transport" class="m-bar-item">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+      <span data-i18n="navTransport">Маршруты</span>
+    </a>
+    <a href="#guide" class="m-bar-item">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span data-i18n="navGuide">Памятка</span>
+    </a>
+  </nav>
+
+  <!-- ROUTE ROAD MODAL -->
+  <div class="modal-backdrop" id="routeModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalRouteTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div id="modalHeaderBadges"></div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
